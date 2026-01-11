@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>gui Tran</title>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: #121212;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'system-ui', -apple-system, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            padding: 0 20px;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            position: relative;
+            width: 100%;
+            height: 250px; /* Tăng không gian để nút nhảy */
+        }
+
+        button {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            touch-action: manipulation;
+        }
+
+        #btn-yes {
+            background: linear-gradient(45deg, #ff4d94, #ff758c);
+            color: white;
+            z-index: 10;
+        }
+
+        #btn-no {
+            background: #333;
+            color: #888;
+            transition: 0.1s;
+        }
+
+        /* Lớp phủ sập nguồn */
+        #black-out {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: none;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #confession-text {
+            color: #ff4d94;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.8s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>M tin tụi trong lớp nói t crush m là tht ko?</h1>
+
+    <div class="btn-group" id="area">
+        <button id="btn-yes" onclick="handleYes()">Tin chứ!</button>
+        <button id="btn-no" onmouseover="moveNo()" ontouchstart="moveNo()">Xàm quá!</button>
+    </div>
+
+    <div id="black-out">
+        <p id="confession-text"></p>
+    </div>
+
+    <script>
+        function moveNo() {
+            const btnNo = document.getElementById('btn-no');
+            // Giới hạn nút chỉ nhảy trong phạm vi màn hình điện thoại
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20) + 10;
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20) + 10;
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function handleYes() {
+            const screen = document.getElementById('black-out');
+            const text = document.getElementById('confession-text');
+            
+            screen.style.display = 'flex';
+            
+            setTimeout(() => {
+                text.innerText = "Um t thich m tht...🐧";
+                text.style.opacity = "1";
+            }, 400);
+
+            // Sau 3s tiến hành đóng hoặc làm trắng trang
+            setTimeout(() => {
+                window.close();
+                // Dự phòng nếu không đóng được:
+                text.style.transition = "opacity 2s";
+                text.style.opacity = "0"; 
+                setTimeout(() => {
+                    screen.innerHTML = ""; // Xóa sạch dấu vết, màn hình đen xì hoàn toàn
+                }, 2000);
+            }, 3500);
+        }
+        
+        // Căn giữa nút Yes ban đầu
+        window.onload = () => {
+            const yes = document.getElementById('btn-yes');
+            yes.style.left = (window.innerWidth/2 - yes.offsetWidth/2) + 'px';
+            yes.style.top = '50px';
+        };
+    </script>
+</body>
+</html>
